@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KotiAbidjan – Trouvez votre logement sans agence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terra: #C8520A; --gold: #E8A020; --dark: #0F0D0B;
+    --cream: #FAF6F0; --sand: #EDE5D8; --text: #2A2218;
+    --muted: #8A7D6E; --white: #FFFFFF; --green: #2E7D52;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 5%; background: rgba(15,13,11,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(200,82,10,0.3); }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 900; color: var(--white); letter-spacing: -0.5px; }
+  .logo span { color: var(--terra); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--terra); color: white !important; padding: 9px 20px; border-radius: 6px; font-weight: 600 !important; }
+  .nav-cta:hover { background: #a84208 !important; }
+  #hero { min-height: 100vh; background: var(--dark); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 100px 5% 60px; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(200,82,10,0.18) 0%, transparent 65%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(232,160,32,0.10) 0%, transparent 60%); }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1200px; width: 100%; position: relative; z-index: 2; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(200,82,10,0.15); border: 1px solid rgba(200,82,10,0.4); color: var(--gold); font-size: 0.78rem; font-weight: 600; padding: 6px 14px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 24px; }
+  .hero-badge::before { content: '●'; font-size: 0.6rem; color: var(--terra); }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 900; line-height: 1.08; color: var(--white); margin-bottom: 20px; }
+  h1 em { color: var(--terra); font-style: normal; }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: 1.05rem; line-height: 1.7; margin-bottom: 36px; max-width: 420px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { background: var(--terra); color: white; border: none; padding: 14px 28px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: #a84208; transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: rgba(255,255,255,0.85); border: 1.5px solid rgba(255,255,255,0.25); padding: 14px 28px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats { display: flex; gap: 28px; margin-top: 44px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; color: var(--gold); }
+  .stat-lbl { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+  .hero-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 20px; overflow: hidden; backdrop-filter: blur(6px); }
+  .hero-card-img { width: 100%; height: 260px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .map-preview { width: 100%; height: 100%; background: repeating-linear-gradient(0deg, rgba(200,82,10,0.06) 0px, transparent 1px, transparent 39px, rgba(200,82,10,0.06) 40px), repeating-linear-gradient(90deg, rgba(200,82,10,0.06) 0px, transparent 1px, transparent 39px, rgba(200,82,10,0.06) 40px), radial-gradient(circle at 50% 50%, rgba(200,82,10,0.15), transparent 60%), #140e08; display: flex; align-items: center; justify-content: center; position: relative; }
+  .map-dot { position: absolute; width: 12px; height: 12px; background: var(--terra); border-radius: 50%; border: 2px solid white; box-shadow: 0 0 0 6px rgba(200,82,10,0.2); animation: pulse 2s infinite; }
+  .map-dot:nth-child(1) { top: 30%; left: 40%; }
+  .map-dot:nth-child(2) { top: 55%; left: 60%; animation-delay: 0.6s; }
+  .map-dot:nth-child(3) { top: 45%; left: 25%; animation-delay: 1.2s; }
+  .map-dot:nth-child(4) { top: 65%; left: 48%; animation-delay: 0.3s; }
+  .map-dot:nth-child(5) { top: 25%; left: 65%; animation-delay: 0.9s; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 6px rgba(200,82,10,0.2); } 50% { box-shadow: 0 0 0 12px rgba(200,82,10,0.08); } }
+  .map-label { position: absolute; bottom: 16px; left: 16px; z-index: 2; font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.6); letter-spacing: 1px; text-transform: uppercase; }
+  .hero-card-info { padding: 22px 24px; }
+  .card-commune { font-size: 0.72rem; font-weight: 600; color: var(--terra); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .card-title-sm { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+  .card-meta { display: flex; gap: 16px; align-items: center; }
+  .card-price { font-size: 1rem; font-weight: 700; color: var(--gold); }
+  .card-type { font-size: 0.75rem; color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.07); padding: 3px 10px; border-radius: 20px; }
+  #search { background: var(--white); padding: 60px 5%; border-bottom: 1px solid var(--sand); }
+  .search-wrap { max-width: 900px; margin: 0 auto; }
+  .search-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 24px; text-align: center; }
+  .search-box { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; align-items: end; background: var(--cream); border: 1.5px solid var(--sand); border-radius: 14px; padding: 18px 20px; }
+  .s-group label { display: block; font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .s-group select, .s-group input { width: 100%; padding: 10px 14px; border: 1.5px solid var(--sand); border-radius: 8px; background: white; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--text); outline: none; transition: border 0.2s; }
+  .s-group select:focus, .s-group input:focus { border-color: var(--terra); }
+  .btn-search { background: var(--terra); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .filters { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  .filter-chip { padding: 6px 16px; border: 1.5px solid var(--sand); border-radius: 20px; font-size: 0.8rem; font-weight: 500; color: var(--muted); cursor: pointer; background: white; transition: all 0.2s; }
+  .filter-chip:hover, .filter-chip.active { border-color: var(--terra); color: var(--terra); background: rgba(200,82,10,0.05); }
+  #annonces { padding: 70px 5%; background: var(--cream); }
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; }
+  .section-tag { font-size: 0.72rem; font-weight: 700; color: var(--terra); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.2; }
+  .see-all { color: var(--terra); text-decoration: none; font-size: 0.88rem; font-weight: 600; border-bottom: 1px solid var(--terra); }
+  .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; }
+  .listing-card { background: white; border-radius: 16px; overflow: hidden; border: 1px solid var(--sand); transition: all 0.3s; cursor: pointer; }
+  .listing-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.10); }
+  .listing-img { height: 200px; position: relative; overflow: hidden; }
+  .listing-badge { position: absolute; top: 14px; left: 14px; padding: 4px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+  .badge-louer { background: var(--terra); color: white; }
+  .badge-vendre { background: #2E7D52; color: white; }
+  .badge-appart { background: #1a6b9a; color: white; }
+  .listing-fav { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; background: rgba(255,255,255,0.92); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem; }
+  .listing-body { padding: 18px 20px; }
+  .listing-commune { font-size: 0.7rem; font-weight: 700; color: var(--terra); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .listing-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+  .listing-features { display: flex; gap: 14px; margin-bottom: 14px; font-size: 0.8rem; color: var(--muted); }
+  .listing-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--sand); }
+  .listing-price { font-size: 1.05rem; font-weight: 700; }
+  .btn-voir { background: var(--cream); color: var(--terra); border: 1.5px solid rgba(200,82,10,0.3); padding: 7px 16px; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .btn-voir:hover { background: var(--terra); color: white; }
+  #carte { padding: 70px 5%; background: var(--dark); }
+  #carte .section-title { color: white; }
+  #carte .section-tag { color: var(--gold); }
+  .map-container { margin-top: 32px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); height: 480px; position: relative; background: repeating-linear-gradient(0deg, rgba(200,82,10,0.05) 0px, transparent 1px, transparent 49px, rgba(200,82,10,0.05) 50px), repeating-linear-gradient(90deg, rgba(200,82,10,0.05) 0px, transparent 1px, transparent 49px, rgba(200,82,10,0.05) 50px), radial-gradient(ellipse 80% 60% at 50% 50%, rgba(30,20,10,0.95), #0F0D0B); }
+  .map-interactive { width: 100%; height: 100%; position: relative; }
+  .map-pin { position: absolute; cursor: pointer; transform: translate(-50%, -100%); transition: transform 0.2s; }
+  .map-pin:hover { transform: translate(-50%, -100%) scale(1.2); z-index: 10; }
+  .pin-icon { width: 36px; height: 44px; background: var(--terra); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(200,82,10,0.5); border: 3px solid white; }
+  .pin-icon span { transform: rotate(45deg); font-size: 0.9rem; }
+  .pin-popup { position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%); background: white; border-radius: 10px; padding: 10px 14px; min-width: 160px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); opacity: 0; pointer-events: none; transition: opacity 0.2s; font-size: 0.8rem; }
+  .map-pin:hover .pin-popup { opacity: 1; }
+  .popup-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 2px; }
+  .popup-price { color: var(--terra); font-weight: 600; }
+  #publier { padding: 70px 5%; background: var(--white); }
+  .publier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .avantages { list-style: none; margin-bottom: 28px; }
+  .avantages li { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.9rem; }
+  .avantage-dot { width: 22px; height: 22px; min-width: 22px; background: rgba(200,82,10,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--terra); }
+  .form-card { background: var(--cream); border: 1.5px solid var(--sand); border-radius: 20px; padding: 36px; }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 1.5px solid #E0D8CE; border-radius: 8px; background: white; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; outline: none; transition: border 0.2s; resize: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--terra); }
+  .upload-zone { border: 2px dashed #D0C8BC; border-radius: 10px; padding: 24px; text-align: center; cursor: pointer; background: white; margin-bottom: 16px; }
+  .upload-icon { font-size: 2rem; margin-bottom: 8px; }
+  .upload-text { font-size: 0.82rem; color: var(--muted); }
+  .upload-text strong { color: var(--terra); }
+  .btn-submit { width: 100%; background: var(--terra); color: white; border: none; padding: 14px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .btn-submit:hover { background: #a84208; }
+  #comment { padding: 70px 5%; background: var(--sand); }
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+  .step-card { background: white; border-radius: 16px; padding: 32px 28px; border: 1px solid rgba(0,0,0,0.06); }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: rgba(200,82,10,0.1); line-height: 1; margin-bottom: 16px; }
+  .step-icon { font-size: 2rem; margin-bottom: 12px; }
+  .step-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+  .step-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+  footer { background: var(--dark); padding: 60px 5% 32px; color: rgba(255,255,255,0.5); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand .logo { font-size: 1.5rem; display: block; margin-bottom: 14px; }
+  .footer-col h4 { color: white; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .footer-col a { display: block; color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.85rem; margin-bottom: 10px; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; font-size: 0.8rem; }
+  .toast { position: fixed; bottom: 28px; right: 28px; background: #2E7D52; color: white; padding: 14px 22px; border-radius: 10px; font-weight: 600; transform: translateY(100px); opacity: 0; transition: all 0.4s; z-index: 999; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 200; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: white; border-radius: 20px; padding: 36px; max-width: 500px; width: 90%; transform: scale(0.9); transition: transform 0.3s; }
+  .modal-overlay.open .modal { transform: scale(1); }
+  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .modal-close { background: var(--cream); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+  .modal-img { height: 180px; border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+  .modal-commune { font-size: 0.72rem; font-weight: 700; color: var(--terra); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .modal-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+  .modal-features { display: flex; gap: 18px; margin-bottom: 16px; font-size: 0.85rem; color: var(--muted); }
+  .modal-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+  .modal-price-row { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--sand); padding-top: 16px; }
+  .modal-price { font-size: 1.3rem; font-weight: 700; color: var(--terra); }
+  .btn-contact { background: var(--terra); color: white; border: none; padding: 14px 24px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer; width: 100%; text-align: center; font-size: 1rem; }
+  .btn-contact:hover { background: #a84208; }
+  .search-alert-banner { background-color: #fff3cd; border-left: 4px solid var(--gold); color: #664d03; padding: 14px 18px; margin-bottom: 24px; border-radius: 8px; font-size: 0.88rem; line-height: 1.5; text-align: left; }
+  .chat-toggle-btn { position: fixed; bottom: 28px; left: 28px; background: var(--dark); color: white; border: 1px solid rgba(200,82,10,0.4); padding: 12px 20px; border-radius: 30px; font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.15); z-index: 150; transition: all 0.2s; }
+  .chat-toggle-btn:hover { background: var(--terra); transform: translateY(-2px); }
+  .chat-container { position: fixed; bottom: 90px; left: 28px; width: 360px; height: 480px; background: white; border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,0.15); border: 1px solid var(--sand); display: flex; flex-direction: column; z-index: 150; overflow: hidden; opacity: 0; transform: translateY(20px); pointer-events: none; transition: all 0.3s ease; }
+  .chat-container.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+  .chat-header { background: var(--dark); color: white; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--terra); }
+  .chat-user-info { display: flex; align-items: center; gap: 10px; }
+  .chat-avatar { width: 34px; height: 34px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .chat-username { font-size: 0.9rem; font-weight: 600; }
+  .chat-status { font-size: 0.7rem; color: #2E7D52; font-weight: 500; }
+  .chat-close { background: transparent; border: none; color: white; opacity: 0.6; cursor: pointer; font-size: 1rem; }
+  .chat-close:hover { opacity: 1; }
+  .chat-messages { flex: 1; padding: 16px; overflow-y: auto; background: var(--cream); display: flex; flex-direction: column; gap: 12px; }
+  .chat-safety-notice { background: rgba(237,229,216,0.7); border: 1px dashed var(--muted); color: #5c5346; font-size: 0.78rem; line-height: 1.4; padding: 10px 12px; border-radius: 10px; text-align: center; margin-bottom: 8px; }
+  .msg { max-width: 80%; display: flex; flex-direction: column; }
+  .msg-text { padding: 10px 14px; border-radius: 12px; font-size: 0.88rem; line-height: 1.4; word-break: break-word; }
+  .msg-time { font-size: 0.65rem; color: var(--muted); margin-top: 4px; align-self: flex-end; }
+  .msg-received { align-self: flex-start; }
+  .msg-received .msg-text { background: white; color: var(--text); border: 1px solid var(--sand); border-top-left-radius: 2px; }
+  .msg-sent { align-self: flex-end; }
+  .msg-sent .msg-text { background: var(--terra); color: white; border-top-right-radius: 2px; }
+  .msg-sent .msg-time { color: rgba(255,255,255,0.6); }
+  .chat-input-area { padding: 12px; background: white; border-top: 1px solid var(--sand); display: flex; gap: 8px; }
+  #chatInputField { flex: 1; padding: 10px 14px; border: 1px solid var(--sand); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; outline: none; }
+  #chatInputField:focus { border-color: var(--terra); }
+  .btn-send-chat { background: var(--dark); color: white; border: none; padding: 0 16px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: background 0.2s; }
+  .btn-send-chat:hover { background: var(--terra); }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .search-box { grid-template-columns: 1fr 1fr; }
+    .btn-search { grid-column: 1 / -1; }
+    .publier-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .chat-container { width: calc(100vw - 56px); height: 400px; }
+  }
+  @media (max-width: 560px) {
+    .search-box { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Koti<span>Abidjan</span></div>
+  <ul class="nav-links">
+    <li><a href="#annonces">Annonces</a></li>
+    <li><a href="#carte">Carte</a></li>
+    <li><a href="#comment">Comment ça marche</a></li>
+    <li><a href="#publier" class="nav-cta">Publier une annonce</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">Abidjan • Sans agence • Gratuit</div>
+      <h1>Trouvez votre<br><em>maison idéale</em><br>à Abidjan</h1>
+      <p class="hero-sub">Bienvenue sur KotiAbidjan ! Le site qui connecte directement propriétaires et locataires. Ici : Pas de mois d'agence, pas de frais cachés !</p>
+      <div class="hero-btns">
+        <a href="#annonces" class="btn-primary">Voir les annonces →</a>
+        <a href="#publier" class="btn-outline">Publier gratuitement</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">0</div><div class="stat-lbl">Annonces actives</div></div>
+        <div><div class="stat-num">13</div><div class="stat-lbl">Communes couvertes</div></div>
+        <div><div class="stat-num">0</div><div class="stat-lbl">mois d'agence</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-img">
+        <div class="map-preview">
+          <div class="map-dot"></div><div class="map-dot"></div>
+          <div class="map-dot"></div><div class="map-dot"></div>
+          <div class="map-dot"></div>
+          <div class="map-label">Abidjan — Vue d'ensemble</div>
+        </div>
+      </div>
+      <div class="hero-card-info">
+        <div class="card-commune">🏠 Commune</div>
+        <div class="card-title-sm">description</div>
+        <div class="card-meta">
+          <div class="card-price">prix <small>FCFA/mois</small></div>
+          <div class="card-type">À louer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="search">
+  <div class="search-wrap">
+    <div class="search-alert-banner">
+      🛡️ <strong>Rappel de sécurité :</strong> Ici, les transactions se font directement de propriétaire à locataire. Ne payez jamais de commission ni de frais de dossier à un intermédiaire sur cette plateforme.
+    </div>
+    <h2 class="search-title">🔍 Rechercher un logement</h2>
+    <div class="search-box">
+      <div class="s-group">
+        <label>Type de bien</label>
+        <select id="filterType">
+          <option value="">Tous types</option>
+          <option>Maison à louer</option>
+          <option>Maison à vendre</option>
+          <option>Appartement</option>
+        </select>
+      </div>
+      <div class="s-group">
+        <label>Commune</label>
+        <select id="filterCommune">
+          <option value="">Toutes communes</option>
+          <option>Cocody</option><option>Plateau</option><option>Yopougon</option>
+          <option>Abobo</option><option>Marcory</option><option>Koumassi</option>
+          <option>Treichville</option><option>Adjamé</option><option>Port-Bouët</option>
+          <option>Anyama</option><option>Attécoubé</option><option>Bingerville</option>
+          <option>Songon</option>
+        </select>
+      </div>
+      <div class="s-group">
+        <label>Budget max (FCFA)</label>
+        <input type="number" placeholder="Ex: 200000" id="filterBudget">
+      </div>
+      <button class="btn-search" onclick="filtrerAnnonces()">Rechercher</button>
+    </div>
+    <div class="filters">
+      <span class="filter-chip active" onclick="setFilter(this,'')">Tous</span>
+      <span class="filter-chip" onclick="setFilter(this,'louer')">À louer</span>
+      <span class="filter-chip" onclick="setFilter(this,'vendre')">À vendre</span>
+      <span class="filter-chip" onclick="setFilter(this,'appart')">Appartements</span>
+      <span class="filter-chip" onclick="setFilter(this,'cocody')">Cocody</span>
+      <span class="filter-chip" onclick="setFilter(this,'yopougon')">Yopougon</span>
+      <span class="filter-chip" onclick="setFilter(this,'abobo')">Abobo</span>
+    </div>
+  </div>
+</section>
+
+<section id="annonces">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Annonces récentes</div>
+      <h2 class="section-title">Logements disponibles</h2>
+    </div>
+    <a href="#" class="see-all">Voir tout →</a>
+  </div>
+  <div class="listings-grid" id="listingsGrid"></div>
+</section>
+
+<section id="carte">
+  <div class="section-tag">Géolocalisation</div>
+  <h2 class="section-title">Carte interactive d'Abidjan</h2>
+  <p style="color:rgba(255,255,255,0.5);margin-top:10px;font-size:0.9rem;">Survolez les points pour voir les annonces</p>
+  <div class="map-container">
+    <div class="map-interactive" id="mapInteractive"></div>
+  </div>
+</section>
+
+<section id="comment">
+  <div style="text-align:center">
+    <div class="section-tag" style="color:var(--terra)">Simple & rapide</div>
+    <h2 class="section-title">Comment ça marche ?</h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">🔍</div>
+      <h3 class="step-title">Recherchez</h3>
+      <p class="step-desc">Utilisez les filtres pour trouver le logement qui correspond à vos critères : commune, budget, type de bien.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">📞</div>
+      <h3 class="step-title">Contactez directement</h3>
+      <p class="step-desc">Contactez le propriétaire directement, sans passer par une agence. Visitez à votre convenance.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">🏠</div>
+      <h3 class="step-title">Emménagez</h3>
+      <p class="step-desc">Signez votre contrat directement avec le propriétaire. Économisez les frais d'agence.</p>
+    </div>
+  </div>
+</section>
+
+<section id="publier">
+  <div class="publier-grid">
+    <div>
+      <div class="section-tag">Vous êtes propriétaire ?</div>
+      <h2 class="section-title">Publiez votre annonce<br>gratuitement</h2>
+      <p style="color:var(--muted);line-height:1.7;margin-bottom:24px;">KotiAbidjan met en relation directe propriétaires et locataires. Pas de commission, pas d'intermédiaire.</p>
+      <ul class="avantages">
+        <li><div class="avantage-dot">✓</div> Publication gratuite et illimitée</li>
+        <li><div class="avantage-dot">✓</div> Contact direct avec les locataires</li>
+        <li><div class="avantage-dot">✓</div> Visible sur la carte interactive</li>
+        <li><div class="avantage-dot">✓</div> Pas de commission sur la transaction</li>
+      </ul>
+    </div>
+    <div class="form-card">
+      <h3 class="form-title">📝 Nouvelle annonce</h3>
+      <form id="annonceForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="ef8c4919-918a-4ccf-aacb-82de12933622">
+        <input type="hidden" name="subject" value="🏠 Nouvelle annonce publiée sur KotiAbidjan">
+        <input type="hidden" name="redirect" value="https://web3forms.com/success">
+        <div class="form-row">
+          <div class="form-group"><label>Nom complet du Propriétaire ou Gestionnaire :</label><input type="text" name="nom_proprietaire" placeholder="Ex: Konan Aya" required></div>
+          <div class="form-group"><label>Numéro de Téléphone (WhatsApp direct):</label><input type="tel" name="telephone" placeholder="07 XX XX XX XX" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Type de bien</label>
+            <select name="type_de_bien">
+              <option>Maison à louer</option>
+              <option>Maison à vendre</option>
+              <option>Appartement</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Commune</label>
+            <select name="commune">
+              <option>Cocody</option><option>Yopougon</option><option>Abobo</option>
+              <option>Plateau</option><option>Marcory</option><option>Koumassi</option>
+              <option>Treichville</option><option>Adjamé</option><option>Anyama</option>
+              <option>Attécoubé</option><option>Port-Bouët</option><option>Songon</option>
+              <option>Bingerville</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Surface (m²)</label>
+          <input type="number" name="surface" placeholder="Ex: 100" required>
+        </div>
+        <div class="form-group">
+          <label>Prix du loyer mensuel ou Prix de Vente (FCFA)</label>
+          <input type="number" name="prix_fcfa" placeholder="Ex: 150000" required>
+        </div>
+        <div class="form-group">
+          <label>Conditions :</label>
+          <input type="text" name="conditions" placeholder="Ex: ACD disponible, caution" required>
+        </div>
+        <div class="form-group">
+          <label>Adresse complète</label>
+          <input type="text" name="adresse" placeholder="Ex: Rue des Jardins, Cocody" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea name="description" rows="3" placeholder="Décrivez votre logement..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Nombre de pièces</label>
+          <input type="number" name="pieces" placeholder="Ex: 5" required>
+        </div>
+
+        <!-- ZONE PHOTOS CLOUDINARY -->
+        <div class="form-group">
+          <label>Photos du logement</label>
+          <div class="upload-zone" onclick="document.getElementById('photoInput').click()">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">Cliquez pour ajouter des photos<br><strong>JPG, PNG — max 5 photos</strong></div>
+            <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="previewPhotos(this)">
+          </div>
+          <div id="photoPreview" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;"></div>
+          <div id="uploadStatus" style="font-size:0.8rem;color:var(--muted);margin-top:6px;"></div>
+        </div>
+
+        <div class="security-box" style="margin-top:15px;padding:10px;background-color:#fff3cd;border-left:4px solid #ffc107;border-radius:4px;font-size:13px;color:#664d03;">
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+            <input type="checkbox" id="certification_legale" name="certification_legale" value="Certifié sur l'honneur" required>
+            <span>Je certifie sur l'honneur être le propriétaire légal de ce bien ou détenir un mandat de gestion exclusif.</span>
+          </label>
+          <p style="margin:8px 0 0 24px;font-size:11px;color:#856404;font-style:italic;">
+            ⚠️ Toute fausse annonce ou tentative d'usurpation d'identité fera l'objet d'un signalement immédiat aux autorités compétentes de lutte contre la cybercriminalité (PLCC).
+          </p>
+        </div>
+        <button type="submit" class="btn-submit">Publier mon annonce →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Koti<span>Abidjan</span></span>
+      <p>La plateforme de référence pour trouver un logement à Abidjan, sans agence.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Rechercher</h4>
+      <a href="#">Maisons à louer</a><a href="#">Maisons à vendre</a><a href="#">Appartements</a>
+    </div>
+    <div class="footer-col">
+      <h4>Communes</h4>
+      <a href="#">Cocody</a><a href="#">Yopougon</a><a href="#">Abobo</a><a href="#">Plateau</a>
+    </div>
+    <div class="footer-col">
+      <h4>À propos</h4>
+      <a href="#">Comment ça marche</a><a href="#">Publier une annonce</a><a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 KotiAbidjan — Abidjan, Côte d'Ivoire</span>
+    <a href="#">Politique de confidentialité</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast">✅ Annonce publiée avec succès !</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="fermerModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-commune" id="mCommune"></div>
+        <div class="modal-name" id="mName"></div>
+      </div>
+      <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-img" id="mImg"></div>
+    <div class="modal-features" id="mFeatures"></div>
+    <div class="modal-desc" id="mDesc"></div>
+    <div class="modal-price-row">
+      <div class="modal-price" id="mPrice"></div>
+      <button class="btn-contact" id="mContact">📞 Contacter le propriétaire</button>
+    </div>
+  </div>
+</div>
+
+<button class="chat-toggle-btn" onclick="toggleChat()">💬 Messagerie</button>
+
+<div class="chat-container" id="chatContainer">
+  <div class="chat-header">
+    <div class="chat-user-info">
+      <div class="chat-avatar">👤</div>
+      <div>
+        <div class="chat-username" id="chatPartnerName">Propriétaire (Annonce #1)</div>
+        <div class="chat-status">En ligne</div>
+      </div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-safety-notice">
+      🛡️ <strong>Rappel KotiAbidjan :</strong> Restez vigilant. Ne versez jamais d'argent (Wave, Orange Money, etc.) pour "bloquer un logement". Les transactions se font uniquement après état des lieux en personne.
+    </div>
+    <div class="msg msg-received">
+      <div class="msg-text">Bonjour ! Oui, le bien est toujours disponible pour les visites.</div>
+      <div class="msg-time">16:20</div>
+    </div>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" id="chatInputField" placeholder="Écrivez votre message privé..." onkeypress="handleChatKeyPress(event)">
+    <button class="btn-send-chat" onclick="sendChatMessage()">Envoyer</button>
+  </div>
+</div>
+
+<script>
+const annonces = [
+  { id:1, titre:"ex:vila 4 pieces", commune:"cocody", quartier:"riviera 3", type:"louer", prix:350000, pieces:4, surface:180, photo:"maison 1", desc:"Belle villa avec jardin arboré, garage 2 voitures, cuisine équipée.", contact:"0566113717" },
+  { id:2, titre:"ex:Appartement moderne F3", commune:"Plateau", quartier:"Centre", type:"appart", prix:220000, pieces:3, surface:90, photo:"maison2", desc:"Appartement haut standing avec vue sur la lagune. Climatisation, ascenseur.", contact:"05 98 76 54 32" },
+  { id:3, titre:"ex:Maison 3 chambres à vendre", commune:"Yopougon", quartier:"Selmer", type:"vendre", prix:25000000, pieces:3, surface:120, photo:"maison 3", desc:"Maison en titre foncier, clôturée, avec puits. Proche du marché.", contact:"01 23 45 67 89" },
+  { id:4, titre:"ex:Studio meublé tout confort", commune:"Marcory", quartier:"Zone 4", type:"appart", prix:4500000, pieces:1, surface:35, photo:"maison 4", desc:"Studio meublé et équipé. Idéal pour professionnel ou étudiant. WiFi inclus.", contact:"07 55 44 33 22" },
+  { id:5, titre:"ex:Grande villa 5 pièces", commune:"Cocody", quartier:"2 Plateaux", type:"louer", prix:500000, pieces:5, surface:250, photo:"maison 5", desc:"Somptueuse villa avec piscine, cuisine américaine. Quartier diplomatique.", contact:"07 11 22 33 44" },
+  { id:6, titre:"ex:Appartement F2 à louer", commune:"Abobo", quartier:"PK18", type:"louer", prix:45000, pieces:2, surface:55, photo:"maison 6", desc:"Appartement propre avec eau et électricité. Proche des transports.", contact:"05 66 77 88 99" },
+  { id:7, titre:"ex:Duplex 5 pièces Neuf + ACD", commune:"Cocody", quartier:"Angré Gbelegban", type:"vendre", prix:85000000, pieces:5, surface:300, photo:"vendre1.png", desc:"Magnifique duplex neuf de haut standing, toutes les chambres autonomes, grand salon, cour arrière, document de propriété complet (ACD).", contact:"07 89 45 12 23" },
+  { id:8, titre:"ex:Grande Cour Commune Rénovée", commune:"Yopougon", quartier:"Niangon", type:"vendre", prix:50000000, pieces:8, surface:400, photo:"vendre2.png", desc:"Opportunité d'investissement ! Cour comprenant 4 studios et deux 2 pièces déjà tous loués. Très bon rendement locatif mensuel.", contact:"01 44 55 66 77" },
+  { id:9, titre:"ex:Villa Basse 4 pièces", commune:"Bingerville", quartier:"Feh Kessé", type:"vendre", prix:2000000, pieces:4, surface:220, photo:"vendre3.png", desc:"Jolie villa basse dans une cité sécurisée et paisible. Grand séjour lumineux, garage couvert, zone en forte valorisation.", contact:"05 11 88 22 44" }
+];
+
+const colors = { louer:"badge-louer", vendre:"badge-vendre", appart:"badge-appart" };
+const labels = { louer:"À louer", vendre:"À vendre", appart:"Appartement" };
+
+function formatPrix(p, t) {
+  return t==='vendre' ? p.toLocaleString('fr-FR')+' FCFA' : p.toLocaleString('fr-FR')+' FCFA/mois';
+}
+
+function renderListings(data) {
+  document.getElementById('listingsGrid').innerHTML = data.map(a => `
+    <div class="listing-card" onclick="ouvrirModal(${a.id})">
+      <div class="listing-img">
+        <img src="${a.photo}" alt="${a.titre}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div style="display:none;width:100%;height:100%;background:${a.type==='vendre'?'linear-gradient(135deg,#1b4d3e,#2e7d52)':'linear-gradient(135deg,#2d4a1e,#4a7a2e)'};align-items:center;justify-content:center;font-size:3rem;">${a.type==='vendre'?'🏢':'🏠'}</div>
+        <span class="listing-badge ${colors[a.type]}">${labels[a.type]}</span>
+        <span class="listing-fav" onclick="event.stopPropagation();toggleFav(this)">🤍</span>
+      </div>
+      <div class="listing-body">
+        <div class="listing-commune">📍 ${a.commune} – ${a.quartier}</div>
+        <div class="listing-name">${a.titre}</div>
+        <div class="listing-features">
+          <span>🛏️ ${a.pieces} pièces</span>
+          <span>📐 ${a.surface} m²</span>
+          <span>✅ Dispo</span>
+        </div>
+        <div class="listing-footer">
+          <div class="listing-price">${formatPrix(a.prix, a.type)}</div>
+          <button class="btn-voir">Voir →</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+renderListings(annonces);
+
+function toggleFav(el) { el.textContent = el.textContent==='🤍'?'❤️':'🤍'; }
+
+function ouvrirModal(id) {
+  const a = annonces.find(x => x.id===id);
+  document.getElementById('mCommune').textContent = '📍 '+a.commune+' – '+a.quartier;
+  document.getElementById('mName').textContent = a.titre;
+  document.getElementById('mImg').innerHTML = `<img src="${a.photo}" alt="${a.titre}" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" onerror="this.style.background='${a.type==='vendre'?'#1b4d3e':'#2d4a1e'}';this.src='';" />`;
+  document.getElementById('mFeatures').innerHTML = `<span>🛏️ ${a.pieces} pièces</span><span>📐 ${a.surface} m²</span><span>✅ Disponible</span>`;
+  document.getElementById('mDesc').textContent = a.desc;
+  document.getElementById('mPrice').textContent = formatPrix(a.prix, a.type);
+  const btn = document.getElementById('mContact');
+  btn.textContent = '📞 Contacter le propriétaire';
+  btn.style.background = '';
+  btn.onclick = () => {
+    btn.textContent = `📞 ${a.contact}`;
+    btn.style.background = 'var(--green)';
+    btn.onclick = null;
+  };
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function fermerModal(e) {
+  if (e.target===document.getElementById('modalOverlay'))
+    document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function filtrerAnnonces() {
+  const type = document.getElementById('filterType').value.toLowerCase();
+  const commune = document.getElementById('filterCommune').value.toLowerCase();
+  const budget = parseInt(document.getElementById('filterBudget').value)||Infinity;
+  renderListings(annonces.filter(a =>
+    (!type || labels[a.type].toLowerCase().includes(type)) &&
+    (!commune || a.commune.toLowerCase()===commune) &&
+    a.prix<=budget
+  ));
+  document.getElementById('annonces').scrollIntoView({behavior:'smooth'});
+}
+
+function setFilter(el, key) {
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderListings(key ? annonces.filter(a=>a.type===key||a.commune.toLowerCase()===key) : annonces);
+}
+
+const pins = [
+  { nom:"Cocody", top:"38%", left:"62%", count:4, prix:"350 000" },
+  { nom:"Plateau", top:"50%", left:"52%", count:1, prix:"220 000" },
+  { nom:"Yopougon", top:"42%", left:"30%", count:2, prix:"25M" },
+  { nom:"Marcory", top:"62%", left:"55%", count:1, prix:"95 000" },
+  { nom:"Abobo", top:"25%", left:"45%", count:1, prix:"75 000" },
+];
+const mapEl = document.getElementById('mapInteractive');
+pins.forEach(p => {
+  const pin = document.createElement('div');
+  pin.className = 'map-pin';
+  pin.style.cssText = `top:${p.top};left:${p.left};`;
+  pin.innerHTML = `
+    <div class="pin-icon"><span>🏠</span></div>
+    <div class="pin-popup">
+      <div class="popup-title">${p.nom}</div>
+      <div style="color:#8A7D6E;font-size:0.75rem;margin-bottom:3px">${p.count} annonce(s)</div>
+      <div class="popup-price">à partir de ${p.prix} FCFA</div>
+    </div>`;
+  mapEl.appendChild(pin);
+});
+
+// =====================
+// UPLOAD PHOTOS CLOUDINARY
+// =====================
+async function previewPhotos(input) {
+  const preview = document.getElementById('photoPreview');
+  const status = document.getElementById('uploadStatus');
+  preview.innerHTML = '';
+  status.textContent = '';
+
+  // Supprimer les anciens champs cachés photo
+  document.querySelectorAll('input[name="photo_url"]').forEach(el => el.remove());
+
+  const files = Array.from(input.files).slice(0, 5);
+  if (files.length === 0) return;
+
+  status.textContent = '⏳ Upload en cours...';
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', 'kotiabidjan');
+
+    const div = document.createElement('div');
+    div.style.cssText = 'position:relative;width:80px;height:80px;';
+    div.innerHTML = `<div style="width:80px;height:80px;background:var(--sand);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">⏳</div>`;
+    preview.appendChild(div);
+
+    try {
+      const res = await fetch('https://api.cloudinary.com/v1_1/dqi0zl2vi/image/upload', {
+        method: 'POST', body: formData
+      });
+      const data = await res.json();
+
+      // Ajouter le lien dans un champ caché pour Web3Forms
+      const hidden = document.createElement('input');
+      hidden.type = 'hidden';
+      hidden.name = 'photo_url';
+      hidden.value = data.secure_url;
+      document.getElementById('annonceForm').appendChild(hidden);
+
+      div.innerHTML = `
+        <img src="${data.secure_url}" style="width:80px;height:80px;object-fit:cover;border-radius:8px;border:2px solid var(--sand);">
+        <button type="button" onclick="this.parentElement.remove()" style="position:absolute;top:-6px;right:-6px;background:var(--terra);color:white;border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:0.7rem;line-height:20px;text-align:center;">✕</button>
+      `;
+    } catch(err) {
+      div.innerHTML = `<div style="width:80px;height:80px;background:#fee;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">❌</div>`;
+    }
+  }
+  status.textContent = '✅ Photos uploadées avec succès !';
+  status.style.color = 'var(--green)';
+}
+
+// =====================
+// CHAT
+// =====================
+function toggleChat() {
+  const chatContainer = document.getElementById('chatContainer');
+  chatContainer.classList.toggle('open');
+  if(chatContainer.classList.contains('open')) scrollToBottom();
+}
+
+function sendChatMessage() {
+  const input = document.getElementById('chatInputField');
+  const messageText = input.value.trim();
+  if (messageText === '') return;
+  const chatMessages = document.getElementById('chatMessages');
+  const now = new Date();
+  const timeString = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'msg msg-sent';
+  msgDiv.innerHTML = `<div class="msg-text">${escapeHTML(messageText)}</div><div class="msg-time">${timeString}</div>`;
+  chatMessages.appendChild(msgDiv);
+  input.value = '';
+  scrollToBottom();
+}
+
+function handleChatKeyPress(event) {
+  if (event.key === 'Enter') sendChatMessage();
+}
+
+function scrollToBottom() {
+  const chatMessages = document.getElementById('chatMessages');
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function escapeHTML(str) {
+  return str.replace(/[&<>'"]/g,
+    tag => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;' }[tag]||tag)
+  );
+}
+
+// =====================
+// VALIDATION FORMULAIRE
+// =====================
+document.getElementById('annonceForm').addEventListener('submit', function(event) {
+  const laCaseJaune = document.getElementById('certification_legale');
+  if (!laCaseJaune.checked) {
+    event.preventDefault();
+    alert("⚠️ Vous devez obligatoirement cocher la case de certification sur l'honneur pour pouvoir publier sur KotiAbidjan !");
+    return;
+  }
+});
+</script>
+</body>
+</html>
