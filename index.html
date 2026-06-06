@@ -193,6 +193,11 @@
     .form-row { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr; }
   }
+  @media (max-width: 560px) {
+    .search-box { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -431,6 +436,9 @@
     </div>
   </div>
 </section>
+  <a href="https://wa.me/2250566113717?text=Bonjour,%20je%20suis%20intéressé%20par%20un%20bien%20sur%20KotiAbidjan" target="_blank" style="background-color: #25D366; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;">
+    💬 Contacter le propriétaire sur WhatsApp
+</a>
 
 <footer>
   <div class="footer-grid">
@@ -478,9 +486,7 @@
   </div>
 </div>
 
-<a href="https://wa.me/2250566113717?text=Bonjour,%20je%20suis%20intéressé%20par%20un%20bien%20sur%20KotiAbidjan" target="_blank" style="background-color: #25D366; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;">
-    💬 Contacter le propriétaire sur WhatsApp
-</a>
+
 
 <div class="chat-container" id="chatContainer">
   <div class="chat-header">
@@ -529,11 +535,29 @@ function formatPrix(p, t) {
 }
 
 function renderListings(data) {
-  document.getElementById('listingsGrid').innerHTML = data.map(a => `
+  document.getElementById('listingsGrid').innerHTML = data.map(a => {
+    // Si la photo est une URL Cloudinary ou valide, on la met dans un tableau, sinon exemple
+    // Pour l'instant, on simule 3 photos par annonce à partir de sa photo principale pour tester
+    const photosBien = [a.photo, a.photo, a.photo]; 
+    
+    return `
     <div class="listing-card" onclick="ouvrirModal(${a.id})">
-      <div class="listing-img">
-        <img src="${a.photo}" alt="${a.titre}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-        <div style="display:none;width:100%;height:100%;background:${a.type==='vendre'?'linear-gradient(135deg,#1b4d3e,#2e7d52)':'linear-gradient(135deg,#2d4a1e,#4a7a2e)'};align-items:center;justify-content:center;font-size:3rem;">${a.type==='vendre'?'🏢':'🏠'}</div>
+      <div class="listing-img" style="position: relative; height: 200px; overflow: hidden;">
+        
+        <div class="carousel-track" id="track-${a.id}" style="display: flex; width: 100%; height: 100%; transition: transform 0.3s ease-in-out;">
+          ${photosBien.map((imgUrl, index) => `
+            <div style="min-width: 100%; width: 100%; height: 100%; flex-shrink: 0; background: #2d4a1e; position: relative;">
+              <img src="${imgUrl}" alt="${a.titre} - Photo ${index + 1}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <div style="display:none;width:100%;height:100%;background:${a.type==='vendre'?'linear-gradient(135deg,#1b4d3e,#2e7d52)':'linear-gradient(135deg,#2d4a1e,#4a7a2e)'};align-items:center;justify-content:center;font-size:3rem;">${a.type==='vendre'?'🏢':'🏠'}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <button class="carousel-btn btn-prev" onclick="event.stopPropagation(); changerPhoto(${a.id}, -1)" style="position: absolute; top: 50%; left: 8px; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: white; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; z-index: 10; font-size: 12px; display: flex; align-items: center; justify-content: center;">❮</button>
+        <button class="carousel-btn btn-next" onclick="event.stopPropagation(); changerPhoto(${a.id}, 1)" style="position: absolute; top: 50%; right: 8px; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: white; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; z-index: 10; font-size: 12px; display: flex; align-items: center; justify-content: center;">❯</button>
+
+        <span class="photo-counter" id="counter-${a.id}" style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.7); color: white; padding: 3px 8px; border-radius: 12px; font-size: 0.7rem; font-weight: bold; z-index: 10;">1 / 3</span>
+
         <span class="listing-badge ${colors[a.type]}">${labels[a.type]}</span>
         <span class="listing-fav" onclick="event.stopPropagation();toggleFav(this)">🤍</span>
       </div>
@@ -550,10 +574,46 @@ function renderListings(data) {
           <button class="btn-voir">Voir →</button>
         </div>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
-
 renderListings(annonces);
+// Variable pour garder en mémoire la photo affichée pour chaque maison
+const carrouselsEtat = {};
+
+function changerPhoto(annonceId, direction) {
+  // Il y a 3 photos simulées par défaut
+  const totalPhotos = 3; 
+  
+  // Si c'est le premier clic, on initialise à l'index 0
+  if (carrouselsEtat[annonceId] === undefined) {
+    carrouselsEtat[annonceId] = 0;
+  }
+  
+  // Calcul du nouvel index de la photo
+  carrouselsEtat[annonceId] += direction;
+  
+  // Boucler si on dépasse les limites
+  if (carrouselsEtat[annonceId] >= totalPhotos) {
+    carrouselsEtat[annonceId] = 0; // Retour à la première photo
+  } else if (carrouselsEtat[annonceId] < 0) {
+    carrouselsEtat[annonceId] = totalPhotos - 1; // Aller à la dernière photo
+  }
+  
+  const nouvelIndex = carrouselsEtat[annonceId];
+  
+  // Faire glisser le conteneur d'images
+  const track = document.getElementById(`track-${annonceId}`);
+  if (track) {
+    track.style.transform = `translateX(-${nouvelIndex * 100}%)`;
+  }
+  
+  // Mettre à jour le petit compteur écrit en bas à droite (Ex: 2 / 3)
+  const counter = document.getElementById(`counter-${annonceId}`);
+  if (counter) {
+    counter.textContent = `${nouvelIndex + 1} / ${totalPhotos}`;
+  }
+}
 
 function toggleFav(el) { el.textContent = el.textContent==='🤍'?'❤️':'🤍'; }
 
